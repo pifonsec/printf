@@ -7,19 +7,19 @@ int	ft_formats(va_list parameters_info, const char format)
 
 	buffer = 0;
 	if (format == 'c')
-		buffer += ft_print_char(va_arg(parameters_info, int));
+		buffer = ft_print_char(va_arg(parameters_info, int));
 	else if (format == 's')
-		buffer += ft_print_str(va_arg(parameters_info, char *));
+		buffer = ft_print_str(va_arg(parameters_info, char *));
 	else if (format == 'p')
-		buffer += ft_print_adress(va_arg(parameters_info, unsigned long long));
+		buffer = ft_print_adress(va_arg(parameters_info, unsigned long long));
 	else if (format == 'd' || format == 'i')
-		buffer += ft_print_nbr(va_arg(parameters_info, int));
+		buffer = ft_print_nbr(va_arg(parameters_info, int));
 	else if (format == 'u')
-		buffer += ft_print_unsigned(va_arg(parameters_info, unsigned int));
+		buffer = ft_print_unsigned(va_arg(parameters_info, unsigned int));
 	else if (format == 'x' || format == 'X')
-		buffer += ft_print_hex(va_arg(parameters_info, unsigned int), format);
+		buffer = ft_print_hex(va_arg(parameters_info, unsigned int), format);
 	else if (format == '%')
-		buffer += ft_print_percent();
+		buffer = ft_print_percent();
 	return (buffer);
 }
 

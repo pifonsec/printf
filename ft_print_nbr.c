@@ -1,15 +1,19 @@
 #include "libft/libft.h"
 #include "ft_printf.h"
 
-int ft_print_nbr(int nbr)
+int ft_print_nbr(int n)
 {
-    char    *string;
-    int     len;
+   unsigned int count;
 
-    len = 0;
-    string = ft_itoa(nbr);
-    ft_putstr_fd(string, 1);
-    len += ft_strlen(string);
-    free(string);
-    return (len);
+    count = 0;
+    if (n < 0) 
+    {
+        ft_putchar_fd('-', 1);
+        n = -n;
+        count++;
+    }
+    if (n >= 10)
+        count += ft_print_nbr(n / 10);
+    ft_putchar_fd((n % 10) + '0', 1);
+    return (count + 1);
 }

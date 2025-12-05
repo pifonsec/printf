@@ -29,15 +29,15 @@ int ft_print_adress(unsigned long long adress)
     int buffer;
     
     buffer = 0;
-    ft_putstr_fd("0x", 1);
-    buffer += 2;
-    if (adress == 0)
+    if (!adress)
     {
-        ft_putchar_fd('0', 1);
-        buffer++;
+        ft_putstr_fd("(nil)", 1);
+        return (5);
     }
     else
     {
+        ft_putstr_fd("0x", 1);
+        buffer += 2;
         ft_put_hex_lower(adress);
         buffer += ft_hex_len(adress);
     }
